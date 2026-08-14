@@ -10,7 +10,7 @@ const[useData,setUseData]=useState([])
 const[index,setIndex]=useState(1)
 
   const getData= async()=>{
-  const respons= await axios.get(`https://picsum.photos/v2/list?page=${index}&limit=10`)
+  const respons= await axios.get(`https://picsum.photos/v2/list?page=${index}&limit=18`)
    setUseData(respons.data)
    console.log(respons.data)
 }
@@ -51,8 +51,9 @@ if(useData.length>0){
      <button 
      onClick={()=>{
      setUseData([])
+     if(index<5){
      setIndex(index+1)
-      
+     }
      }}
      className='bg-amber-500 text-white h-10 w-20 rounded-2xl'>next</button>
 
